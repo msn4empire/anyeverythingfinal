@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anything Everything | Master Enterprise</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
     <script>
         tailwind.config = {
             theme: {
@@ -124,15 +127,55 @@
             z-index: 0;
             pointer-events: none;
         }
+
+        /* ===== Motion upgrade ===== */
+        .glass-panel { position: relative; }
+        /* Cursor spotlight on glass cards */
+        .glass-panel::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+            background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.09), transparent 45%); }
+        .glass-panel:hover::after { opacity: 1; }
+
+        /* Film grain */
+        .grain { position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .07;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            animation: grain 1s steps(6) infinite; }
+        @keyframes grain { 0%{transform:translate(0,0)} 33%{transform:translate(-5%,3%)} 66%{transform:translate(4%,-4%)} 100%{transform:translate(-2%,5%)} }
+
+        /* Aurora blobs in hero */
+        .aurora { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .45; mix-blend-mode: screen; pointer-events: none; animation: aurora 18s ease-in-out infinite alternate; }
+        @keyframes aurora { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(12vw,-8vh) scale(1.25)} 100%{transform:translate(-10vw,6vh) scale(.9)} }
+
+        /* Infinite marquee strip */
+        .marquee { overflow: hidden; border-block: 1px solid rgba(255,255,255,.06); background: #050505; padding: 1.6rem 0; }
+        .marquee-track { display: flex; width: max-content; animation: marquee 28s linear infinite; }
+        .marquee.reverse .marquee-track { animation-direction: reverse; }
+        .marquee span { font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 800; letter-spacing: -.04em; text-transform: uppercase; padding-right: 2.5rem; white-space: nowrap;
+            color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.35); }
+        .marquee span:nth-child(odd) { color: #fff; -webkit-text-stroke: 0; }
+        @keyframes marquee { to { transform: translateX(-50%); } }
+
+        /* Scroll progress + cursor ring */
+        #progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; transform: scaleX(0); transform-origin: left;
+            background: linear-gradient(90deg, #2997ff, #ff375f, #ff9f0a, #30d158); }
+        #cursor { position: fixed; top: 0; left: 0; width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid #fff; border-radius: 50%;
+            z-index: 95; pointer-events: none; mix-blend-mode: difference; transition: width .3s, height .3s, margin .3s, background .3s; }
+        #cursor.hover { width: 80px; height: 80px; margin: -40px 0 0 -40px; background: #fff; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .grain, .aurora, .marquee-track, .float { animation: none; }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-aeAccent selection:text-white">
 
     <!-- Premium Preloader -->
     <div id="preloader" class="fixed inset-0 bg-black z-[100] flex flex-col justify-center items-center">
-        <div class="spinner mb-6"></div>
-        <p class="text-gray-500 text-xs tracking-[0.3em] uppercase font-semibold">Engineering Excellence</p>
+        <div id="pl-num" class="text-[22vw] md:text-[14rem] font-bold tracking-tighter leading-none tabular-nums text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-700">000</div>
+        <p class="text-gray-500 text-xs tracking-[0.3em] uppercase font-semibold mt-4">Engineering Excellence</p>
     </div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="progress" aria-hidden="true"></div>
+    <div id="cursor" class="hidden" aria-hidden="true"></div>
 
     <!-- SVG Metallic Gradients -->
     <svg width="0" height="0" class="absolute">
@@ -156,7 +199,7 @@
             <button onclick="navigate('home')" class="hover:opacity-80 transition transform hover:scale-105 duration-300">
                 <img src="IMG_0296 (1).jpeg" alt="AE Logo" class="h-10 w-auto object-contain rounded-md shadow-[0_0_15px_rgba(255,255,255,0.1)]">
             </button>
-            <div class="hidden md:flex gap-8 text-xs font-bold tracking-widest text-gray-500 uppercase">
+            <div id="nav-links" class="hidden md:flex gap-8 text-xs font-bold tracking-widest text-gray-500 uppercase">
                 <button onclick="navigate('software')" class="hover:text-white transition duration-300">Software</button>
                 <button onclick="navigate('photography')" class="hover:text-white transition duration-300">Photo</button>
                 <button onclick="navigate('food')" class="hover:text-white transition duration-300">Food</button>
@@ -175,11 +218,14 @@
         <!-- 0. HERO SECTION -->
         <section class="scroll-section bg-aeDark">
             <div class="ambient-glow bg-[radial-gradient(circle,rgba(41,151,255,0.05)_0%,transparent_50%)]"></div>
+            <div class="aurora w-[45vw] h-[45vw] bg-[#2997ff] top-[-10%] left-[-10%]"></div>
+            <div class="aurora w-[35vw] h-[35vw] bg-[#ff375f] bottom-[-10%] right-[-5%]" style="animation-delay:-6s"></div>
+            <div class="aurora w-[30vw] h-[30vw] bg-[#30d158] top-[30%] right-[25%] opacity-25" style="animation-delay:-12s"></div>
             <div class="z-10 flex flex-col items-center pt-20">
                 <div class="hardware-icon tilt-effect inline-grid grid-cols-[auto_auto] grid-rows-2 items-center gap-x-2 md:gap-x-4 uppercase italic tracking-tighter font-bold mb-8 cursor-default">
-                    <div class="text-right text-3xl md:text-7xl leading-none text-white row-start-1 col-start-1 self-end pb-1 md:pb-2 drop-shadow-2xl">ANY</div>
-                    <div class="text-right text-3xl md:text-7xl leading-none text-aeAccent row-start-2 col-start-1 self-start pt-1 md:pt-2 drop-shadow-[0_0_20px_rgba(41,151,255,0.4)]">EVERY</div>
-                    <div class="text-[4.5rem] md:text-[12rem] leading-none row-span-2 col-start-2 relative pr-4 text-transparent bg-clip-text bg-gradient-to-br from-white via-gray-300 to-gray-600 drop-shadow-2xl">
+                    <div class="hero-word text-right text-3xl md:text-7xl leading-none text-white row-start-1 col-start-1 self-end pb-1 md:pb-2 drop-shadow-2xl">ANY</div>
+                    <div class="hero-word text-right text-3xl md:text-7xl leading-none text-aeAccent row-start-2 col-start-1 self-start pt-1 md:pt-2 drop-shadow-[0_0_20px_rgba(41,151,255,0.4)]">EVERY</div>
+                    <div class="hero-word text-[4.5rem] md:text-[12rem] leading-none row-span-2 col-start-2 relative pr-4 text-transparent bg-clip-text bg-gradient-to-br from-white via-gray-300 to-gray-600 drop-shadow-2xl">
                         THING<span class="text-aeAccent absolute bottom-2 md:bottom-5 text-4xl md:text-7xl" style="-webkit-text-fill-color: #2997ff;">.</span>
                     </div>
                 </div>
@@ -189,6 +235,11 @@
                 <p class="reveal-up delay-200 text-xs text-gray-500 tracking-[0.4em] uppercase mt-24 animate-bounce font-bold">Explore Divisions &darr;</p>
             </div>
         </section>
+
+        <div class="marquee" aria-hidden="true"><div class="marquee-track">
+            <span>Software ✦</span><span>Photography ✦</span><span>Food ✦</span><span>Fashion ✦</span><span>Consultancy ✦</span>
+            <span>Software ✦</span><span>Photography ✦</span><span>Food ✦</span><span>Fashion ✦</span><span>Consultancy ✦</span>
+        </div></div>
 
         <!-- 1. SOFTWARE SECTION -->
         <section class="scroll-section bg-aeTitanium">
@@ -260,6 +311,11 @@
             </div>
         </section>
 
+        <div class="marquee reverse" aria-hidden="true"><div class="marquee-track">
+            <span>Anything ✦</span><span>You Order ✦</span><span>Everything ✦</span><span>We Deliver ✦</span>
+            <span>Anything ✦</span><span>You Order ✦</span><span>Everything ✦</span><span>We Deliver ✦</span>
+        </div></div>
+
         <!-- 5. CONSULTANCY SECTION (With AI Tool embedded) -->
         <section class="scroll-section bg-aeTitanium relative z-0">
             <div class="ambient-glow bg-[radial-gradient(circle,rgba(48,209,88,0.05)_0%,transparent_50%)] z-[-1]"></div>
@@ -302,7 +358,7 @@
                         href="https://job-auto-assistant.vercel.app" 
                         target="_blank" 
                         rel="noopener noreferrer" 
-                        class="inline-block bg-white text-black font-bold text-lg py-5 px-10 rounded-full hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] transition-all duration-500"
+                        class="magnetic inline-block bg-white text-black font-bold text-lg py-5 px-10 rounded-full hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] transition-all duration-500"
                     >
                         Launch AI Engine &rarr;
                     </a>
@@ -381,11 +437,101 @@
 
     <!-- Scripts -->
     <script>
-        // Smooth Preloader Removal
-        window.addEventListener('load', () => {
+        // ===== Motion upgrade (GSAP + ScrollTrigger + Lenis); defer scripts are ready by DOMContentLoaded =====
+        document.addEventListener('DOMContentLoaded', () => {
             const preloader = document.getElementById('preloader');
-            preloader.style.opacity = '0';
-            setTimeout(() => preloader.style.display = 'none', 800);
+            const pageLoaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
+
+            // CDN blocked: fall back to the plain fade so the site still opens
+            if (!window.gsap || !window.ScrollTrigger) {
+                pageLoaded.then(() => { preloader.style.opacity = '0'; setTimeout(() => preloader.remove(), 800); });
+                return;
+            }
+            gsap.registerPlugin(ScrollTrigger);
+            const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // Preloader: 000 → 100 counter, then curtain wipe, then hero words fly in
+            const num = document.getElementById('pl-num'), c = { v: 0 };
+            const counted = new Promise(r => gsap.to(c, { v: 100, duration: calm ? 0.1 : 1.4, ease: 'power2.inOut',
+                onUpdate: () => num.textContent = String(Math.round(c.v)).padStart(3, '0'), onComplete: r }));
+            gsap.set('.hero-word', { yPercent: 60, opacity: 0, rotateX: -80 });
+            Promise.all([counted, pageLoaded]).then(() => {
+                gsap.timeline()
+                    .to(preloader, { yPercent: -100, duration: calm ? 0.2 : 1.1, ease: 'expo.inOut', onComplete: () => preloader.remove() })
+                    .to('.hero-word', { yPercent: 0, opacity: 1, rotateX: 0, stagger: 0.12, duration: 1.2, ease: 'expo.out' }, '-=0.4');
+            });
+
+            // Glass card spotlight follows the pointer (also works on JS-rendered cards)
+            document.addEventListener('pointermove', e => {
+                const p = e.target.closest && e.target.closest('.glass-panel');
+                if (!p) return;
+                const r = p.getBoundingClientRect();
+                p.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+                p.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            });
+
+            // Nav text scramble on hover
+            const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*/';
+            document.querySelectorAll('#nav-links button').forEach(b => {
+                const label = b.textContent;
+                b.setAttribute('aria-label', label);
+                b.addEventListener('mouseenter', () => {
+                    let i = 0; clearInterval(b._s);
+                    b._s = setInterval(() => {
+                        b.textContent = [...label].map((ch, j) => j < i ? ch : glyphs[Math.random() * glyphs.length | 0]).join('');
+                        if (++i > label.length) clearInterval(b._s);
+                    }, 30);
+                });
+            });
+
+            // Scroll progress bar
+            gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+
+            if (calm) return;
+
+            // Buttery smooth scroll, synced to ScrollTrigger
+            window.lenis = new Lenis({ lerp: 0.09 });
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add(t => lenis.raf(t * 1000));
+            gsap.ticker.lagSmoothing(0);
+
+            // Marquees lean with scroll speed
+            const skew = gsap.quickTo('.marquee-track', 'skewX', { duration: 0.4, ease: 'power3' });
+            lenis.on('scroll', ({ velocity }) => skew(gsap.utils.clamp(-12, 12, velocity * -0.4)));
+
+            // Each division shrinks + fades as you scroll past it (last one stays, it holds the AI tool)
+            gsap.utils.toArray('#home-feed .scroll-section > .z-10').slice(0, -1).forEach(el => {
+                gsap.to(el, { scale: 0.82, opacity: 0.15, yPercent: -10, ease: 'none',
+                    scrollTrigger: { trigger: el.parentElement, start: 'top top', end: 'bottom top', scrub: true } });
+            });
+
+            // Division icons spin in 3D with the scroll
+            gsap.utils.toArray('#home-feed .hardware-icon > svg').forEach(svg => {
+                gsap.fromTo(svg, { rotateY: -180 }, { rotateY: 180, ease: 'none',
+                    scrollTrigger: { trigger: svg.closest('section'), start: 'top bottom', end: 'bottom top', scrub: 1 } });
+            });
+
+            // Hero glow blobs drift away on scroll
+            gsap.to('.aurora', { yPercent: 60, ease: 'none', scrollTrigger: { trigger: '#home-feed section', start: 'top top', end: 'bottom top', scrub: true } });
+
+            // Desktop-only: blend-mode cursor ring + magnetic buttons
+            if (matchMedia('(pointer: fine)').matches) {
+                const ring = document.getElementById('cursor');
+                ring.classList.remove('hidden');
+                const xTo = gsap.quickTo(ring, 'x', { duration: 0.35, ease: 'power3' });
+                const yTo = gsap.quickTo(ring, 'y', { duration: 0.35, ease: 'power3' });
+                addEventListener('pointermove', e => { xTo(e.clientX); yTo(e.clientY); });
+                document.addEventListener('pointerover', e => ring.classList.toggle('hover', !!e.target.closest('a, button, select, input')));
+
+                // `translate` composes with the buttons' own hover `transform`
+                document.querySelectorAll('.btn-apple, .magnetic').forEach(b => {
+                    b.addEventListener('pointermove', e => {
+                        const r = b.getBoundingClientRect();
+                        b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.3}px ${(e.clientY - r.top - r.height / 2) * 0.4}px`;
+                    });
+                    b.addEventListener('pointerleave', () => b.style.translate = '');
+                });
+            }
         });
 
         // Set Year & Visitor Counter
@@ -498,6 +644,7 @@
                     home.classList.add('active');
                     setTimeout(() => home.style.opacity = '1', 50);
                     initAnimations();
+                    if (window.ScrollTrigger) ScrollTrigger.refresh(); // home was display:none, re-measure
                 } else {
                     const data = pageData[viewId];
                     if(data) {
@@ -523,7 +670,7 @@
                         setTimeout(() => catView.style.opacity = '1', 50);
                     }
                 }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.lenis ? lenis.scrollTo(0, { immediate: true }) : window.scrollTo({ top: 0, behavior: 'smooth' });
             }, 400);
         }
     </script>
