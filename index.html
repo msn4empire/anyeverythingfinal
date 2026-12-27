@@ -202,6 +202,7 @@
             <div id="nav-links" class="hidden md:flex gap-8 text-xs font-bold tracking-widest text-gray-500 uppercase">
                 <button onclick="navigate('software')" class="hover:text-white transition duration-300">Software</button>
                 <button onclick="navigate('photography')" class="hover:text-white transition duration-300">Photo</button>
+                <button onclick="navigate('media')" class="hover:text-white transition duration-300">Media</button>
                 <button onclick="navigate('food')" class="hover:text-white transition duration-300">Food</button>
                 <button onclick="navigate('fashion')" class="hover:text-white transition duration-300">Fashion</button>
                 <button onclick="navigate('consultancy')" class="hover:text-white transition duration-300">Consult</button>
@@ -235,8 +236,8 @@
         </section>
 
         <div class="marquee" aria-hidden="true"><div class="marquee-track">
-            <span>Software ✦</span><span>Photography ✦</span><span>Food ✦</span><span>Fashion ✦</span><span>Consultancy ✦</span>
-            <span>Software ✦</span><span>Photography ✦</span><span>Food ✦</span><span>Fashion ✦</span><span>Consultancy ✦</span>
+            <span>Software ✦</span><span>Photography ✦</span><span>Media ✦</span><span>Food ✦</span><span>Fashion ✦</span><span>Consultancy ✦</span>
+            <span>Software ✦</span><span>Photography ✦</span><span>Media ✦</span><span>Food ✦</span><span>Fashion ✦</span><span>Consultancy ✦</span>
         </div></div>
 
         <!-- 1. SOFTWARE SECTION -->
@@ -272,6 +273,18 @@
                 <h2 class="reveal-up text-[14vw] md:text-[8rem] font-bold tracking-tighter mb-4 leading-none text-transparent bg-clip-text bg-gradient-to-b from-gray-200 to-gray-700">Photography.</h2>
                 <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-12 font-light">Cinematic precision. We capture the unseen through high-end commercial and fashion lenses.</p>
                 <div class="reveal-up delay-200"><button onclick="navigate('photography')" class="btn-apple">Explore Division &rarr;</button></div>
+            </div>
+        </section>
+
+        <!-- MEDIA SECTION -->
+        <section class="scroll-section bg-aeTitanium">
+            <div class="z-10 max-w-4xl px-4 flex flex-col items-center">
+                <div class="hardware-icon tilt-effect float mb-12">
+                    <svg width="200" height="200" viewBox="0 0 200 260" fill="none" aria-hidden="true"><ellipse cx="80" cy="194" rx="56" ry="38" transform="rotate(-24 80 194)" stroke="#fff3e2" stroke-width="22"/><path d="M137 178V14" stroke="#fff3e2" stroke-width="16" stroke-linecap="round"/><rect x="101" y="52" width="72" height="34" rx="8" fill="#ffae4a"/><path d="M111 69h52" stroke="#1b0e07" stroke-width="5"/></svg>
+                </div>
+                <h2 class="reveal-up text-[14vw] md:text-[8rem] font-bold tracking-tighter mb-4 leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#ffd08a] to-[#a8622a]">Media.</h2>
+                <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-12 font-light">Music, voice and sound for films, reels and ads.</p>
+                <div class="reveal-up delay-200"><button onclick="navigate('media')" class="btn-apple">Explore Division &rarr;</button></div>
             </div>
         </section>
 
@@ -609,6 +622,13 @@
                 collabs: [
                     { name: "Bangalore Shades", role: "Photography Studio, Bangalore", link: "collaborations/bangalore-shades/" },
                     { name: "Hawk Arts", role: "Drone Photography", link: "collaborations/hawk-arts/" }
+                ]
+            },
+            media: {
+                title: "Media.",
+                desc: "Music, voice and sound for films, reels and ads.",
+                collabs: [
+                    { name: "Half Note Studios", role: "Audio Studio of Bharadwaj Krishna, Singer and Sound Engineer", link: "collaborations/half-note-studios/", cta: "View Studio" }
                 ]
             },
             food: {

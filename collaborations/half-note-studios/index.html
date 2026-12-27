@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Half Note Studios</title>
+<meta name="description" content="Half Note Studios, the audio studio of singer and sound engineer Bharadwaj Krishna. A media collaborator of Anything Everything.">
+<meta name="claude:search" content="A page for an audio studio with an animated logo intro: a musical half note whose stem is a mixing fader. Drag the fader and a waveform of light moves across dark walnut wood slats.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Anybody;src:url(../../portfolio/fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{color-scheme:dark;--wood:#1b0e07;--light:#ffae4a;--ink:#fff3e2}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--wood);color:var(--ink);font:18px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anybody,Impact,sans-serif;font-weight:800;margin:0;line-height:.95}h2{font-size:clamp(44px,9.5vw,150px);font-stretch:var(--st,110%)}h3{font-size:22px;margin:0}p{margin:10px 0 0;max-width:54ch}
+a{color:inherit;font-weight:600}a:focus-visible,input:focus-visible+svg .cap{outline:3px solid var(--ink);outline-offset:4px}
+nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;flex-wrap:wrap;gap:0 24px;padding:14px max(5vw,16px)}nav a{padding:10px 0;text-decoration:none}
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden}#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.brand{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);display:grid;justify-items:center;gap:clamp(18px,3.4svh,34px);padding:0 16px}
+.mark{position:relative;height:clamp(170px,33svh,330px);aspect-ratio:200/260}.mark svg{display:block;width:100%;height:100%;overflow:visible}
+.mark input{position:absolute;z-index:2;left:68.5%;top:5%;width:56%;height:60%;transform:translateX(-50%);opacity:0;margin:0;cursor:ns-resize;touch-action:none;writing-mode:vertical-lr;direction:rtl}
+h1{font-size:min(10.6vw,12svh,128px);text-align:center;white-space:nowrap}h1 span{display:inline-block}
+.hint{position:absolute;left:0;right:0;bottom:24px;margin:auto;text-align:center;font-weight:600}
+.b{padding:clamp(64px,10vw,150px) max(5vw,16px)}.b>*{max-width:1320px;margin-inline:auto}
+#who{background:var(--light);color:var(--wood)}#who p{font-size:clamp(20px,2vw,26px)}
+#credit .t{font-size:clamp(20px,2.2vw,28px);max-width:none;margin:22px auto 0}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:clamp(36px,5vw,70px)}
+#talk{background:#2f63ff;color:#fff}.go{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;margin-top:30px;border-radius:28px;background:#fff;color:#0b1540;text-decoration:none}
+.ig{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:22px}.ig a{padding:10px 0}
+/* photos: add <img src="photos/NAME.jpg" alt="..."> inside .shots when the studio sends them */
+.shots:empty{display:none}.shots{columns:3 260px;column-gap:12px;padding:0 max(5vw,16px) 72px}.shots img{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:8px}
+.film .hint,.film nav{display:none}
+@media(max-width:699px){h2{font-stretch:var(--st,85%)}}
+</style></head><body>
+<section id="hero"><canvas aria-hidden="true"></canvas>
+<nav><a href="https://anyeverything.online/">← Anything Everything</a></nav>
+<div class="brand"><div class="mark"><input type="range" min="0" max="100" value="72" aria-label="Fader: move to change the light wave">
+<svg viewBox="0 0 200 260" aria-hidden="true"><ellipse id="head" cx="80" cy="194" rx="56" ry="38" transform="rotate(-24 80 194)" fill="none" stroke="#fff3e2" stroke-width="22" pathLength="1" stroke-dasharray="1.01"/><path id="stem" d="M137 178V14" stroke="#fff3e2" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1.2"/><g id="cap" class="cap"><rect x="101" y="0" width="72" height="34" rx="8" fill="#ffae4a"/><path d="M111 17h52" stroke="#1b0e07" stroke-width="5"/></g></svg></div>
+<h1 aria-label="Half Note Studios">Half Note Studios</h1></div>
+<p class="hint">Drag the fader</p></section>
+<section id="who"><div class="b"><h2 class="k">Bharadwaj Krishna</h2><p>Singer and sound engineer behind Half Note Studios.</p></div></section>
+<section id="credit"><div class="b"><h2 class="k">Devara: Part 1</h2><p class="t">Backing vocals on “Ayudha Pooja”, 2024. Music by Anirudh Ravichander.</p></div></section>
+<div class="shots"></div>
+<section id="talk"><div class="b"><h2 class="k">Need sound?</h2>
+<div class="do"><div><h3>Film and music</h3><p>Recording and mixing for songs and films.</p></div><div><h3>Voice</h3><p>Voice recording for videos and ads.</p></div><div><h3>Reels and ads</h3><p>Clean, balanced sound for videos made by Anything Everything.</p></div></div>
+<a class="go" href="https://wa.me/918096401111?text=Hi%20Anything%20Everything%2C%20I%20need%20sound%20work%20for%20a%20project%20(Half%20Note%20Studios)." target="_blank" rel="noopener">Discuss your sound project</a>
+<div class="ig"><a href="https://www.instagram.com/halfnotestudios/" target="_blank" rel="noopener">Half Note Studios on Instagram</a><a href="https://www.instagram.com/half.a.tune/" target="_blank" rel="noopener">Bharadwaj on Instagram</a></div></div></section>
+<script src="intro.js"></script></body></html>
