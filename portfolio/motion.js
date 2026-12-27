@@ -41,12 +41,22 @@ const layTri=()=>{const W=innerWidth,H=tri.clientHeight,c=W<700?7:14,w=W/c,ap=w/
 tri.innerHTML=Array.from({length:c},(_,i)=>`<div style="left:${i*w}px;width:${w+1}px;height:${H}px">${shows.map((s,k)=>`<i style="background-image:url(${s.getAttribute('src')});background-size:${bw}px ${bh}px;background-position:${-(i*w)-(bw-W)/2}px ${-(bh-H)/2}px;transform:rotateY(${k*120}deg) translateZ(${ap}px)"></i>`).join('')}</div>`).join('');
 prisms=[...tri.children].map(d=>[d,ap])};
 
+// Brands: a counter you fly through, a rolling cylinder of names, then the full list
+const bs=$('#brands'),bpin=$('.pin',bs),num=$('.num',bs),lbl=$('.lbl',bs),cap=$('.cap',bs),bl=$$('li',bs).map(el=>({el,b:$('b',el),t:$('span',el),c:el.dataset.c.match(/\w\w/g).map(h=>parseInt(h,16))})),N=bl.length;
+num.setAttribute('role','img');num.setAttribute('aria-label',N);num.innerHTML=Array.from({length:N+1},(_,i)=>`<i aria-hidden="true">${String(i).replace(/(.)$/,'<u style="text-decoration:none">$1</u>')}</i>`).join('');
+let bS=60,bW=300,bH=700;
+const layBrands=()=>{const ul=$('ul',bs);bW=ul.clientWidth;bH=$('h2',bs).offsetHeight;bs.style.setProperty('--s','100px');
+for(const o of bl)o.w=[50,100,150].map(s=>{o.b.style.fontStretch=s+'%';return o.b.offsetWidth/100});
+bS=Math.min(bW/Math.max(...bl.map(o=>o.w[0]))*.98,bH*.24);bs.style.setProperty('--s',bS+'px');
+for(const o of bl){const f=bW/bS*.98,[a,b,c]=o.w;o.max=f<=a?50:f<b?50+(f-a)/(b-a)*50:f<c?100+(f-b)/(c-b)*50:150;o.up=o.max<150?1:Math.min(1.7,f/c);o.st=0}
+num.style.transform='none';const n=num.getBoundingClientRect(),z=num.lastChild.lastChild.getBoundingClientRect();num.style.transformOrigin=`${z.left+z.width/2-n.left}px 50%`};
+
 // Headings stretch from condensed to wide while fitting the line exactly
 const heads=$$('.k').map(el=>({el}));
 const fit=()=>heads.forEach(h=>{const e=h.el;e.style.fontStretch='150%';e.style.fontSize='100px';e.style.width='max-content';const w=e.offsetWidth;e.style.width='';h.low=!!e.closest('#places,#live');h.w=Math.min(e.parentElement.clientWidth-2*Math.max(16,innerWidth*.04),1320)-(h.low?80:0);e.style.fontSize=Math.min(h.w/w*98,innerHeight*.24,210)+'px'});
 
-const scenes=['hero','web','places','ring','live'].map(id=>({el:document.getElementById(id),p:0,id}));
-const lay=()=>{layDrum();layTri();fit()};lay();document.fonts?.load('800 100px Anybody').then(fit).catch(()=>{});
+const scenes=['hero','brands','web','places','ring','live'].map(id=>({el:document.getElementById(id),p:0,id}));
+const lay=()=>{layDrum();layTri();layBrands();fit()};lay();document.fonts?.load('800 100px Anybody').then(()=>{fit();layBrands()}).catch(()=>{});
 let lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth!==lw||Math.abs(innerHeight-lh)>140){lw=innerWidth;lh=innerHeight;lay();gl&&gl.size()}});
 
 /* ---- Hero: every photo is a sheet of light points that bursts and forms the next one ---- */
@@ -92,6 +102,16 @@ const who=$('.who'),labs=$$('.lab'),lap=$('.lap'),mob=$('.mob'),pl=$$('#places i
 const draw={
 hero(p,now){who.style.opacity=1-ease(.05,.16,p);who.style.transform=`translateY(${-ease(0,.18,p)*90}px)`;who.style.visibility=p>.17?'hidden':'';
 labs.forEach((l,i)=>{const c=(i+1)/3/1.06,o=ease(c-.13,c-.03,p)*(i<2?1-ease(c+.09,c+.17,p):1);l.style.opacity=o;l.style.fontStretch=lerp(50,innerWidth<700?100:130,ease(c-.13,c+.06,p))+'%'});gl&&gl.draw(p,now)},
+brands(p){const roll=ease(0,.09,p)*N,zoom=clamp((p-.1)/.11),z3=zoom*zoom*zoom;for(const i of num.children)i.style.transform=`translateY(${-roll*100}%)`;
+num.style.transform=`scale(${1+z3*26})`;num.style.opacity=1-ease(.8,1,zoom);num.style.visibility=zoom>=1?'hidden':'';lbl.style.opacity=1-ease(0,.25,zoom);
+const show=ease(.45,.95,zoom),y=clamp((p-.21)/.62)*(N-1),i0=Math.min(N-2,Math.floor(y)),x=i0+ease(.22,.78,y-i0),flat=ease(.86,.95,p),slim=bW<700,top=slim?74:84,row=(bH-top-(slim?92:40))/N,ls=Math.min(row*(slim?.46:.62)/bS,1);
+const A=bl[i0].c,B=bl[i0+1].c,f=x-i0,E=bl[N-1].c;bpin.style.background=`rgb(${A.map((v,k)=>Math.round(lerp(lerp(v,B[k],f),E[k],flat)))})`;
+bl.forEach((o,i)=>{const d=i-x,a=clamp(d*24,-88,88)*Math.PI/180,R=bS*2.9,near=1-clamp(Math.abs(d)),v=near*near*(3-2*near),yl=top+row*(i+(slim?.32:.5))-bH/2,st=Math.round(lerp(lerp(50,o.max,v),100,ease(.5,1,flat))),sc=lerp(lerp(1,o.up,v),ls,ease(0,.65,flat));
+if(st!==o.st){o.st=st;o.b.style.fontStretch=st+'%'}
+o.b.style.transform=`translate3d(0,${lerp(R*Math.sin(a)+clamp(d)*(slim?40:60)+Math.sign(d)*Math.min(1,Math.abs(d))*(bl[Math.round(x)].up-1)*bS*.4*(1-Math.min(1,2*Math.abs(x-Math.round(x)))),yl,flat)}px,${lerp(R*(Math.cos(a)-1),0,flat)}px) rotateX(${lerp(-a*180/Math.PI,0,flat)}deg) scale(${sc})`;
+o.b.style.opacity=show*lerp(lerp(.22*Math.cos(a),1,v),1,flat);
+o.t.style.opacity=ease(.985,1,flat);o.t.style.transform=slim?`translate(0,${yl+row*.24}px)`:`translate(${bW-70}px,${yl}px) translate(-100%,-50%)`});
+const c=bl[Math.round(x)].t.textContent;if(cap.textContent!==c)cap.textContent=c;cap.style.transform=`translateY(${bS*.58*bl[Math.round(x)].up+(slim?4:6)}px)`;cap.style.opacity=show*(1-ease(0,.01,flat))*(1-ease(.01,.1,Math.abs(x-Math.round(x))))},
 web(p){const a=ease(0,.62,p);lap.style.transform=`rotateX(${lerp(62,0,a)}deg) rotateZ(${lerp(-9,0,a)}deg) scale(${lerp(.72,1,a)})`;const b=ease(.3,.85,p);mob.style.transform=`translate3d(${lerp(130,0,b)}%,${lerp(50,0,b)}%,60px) rotate(${lerp(38,0,b)}deg)`;mob.style.opacity=ease(.28,.45,p)},
 places(p){const x=p*1.08*2;pl.forEach((im,i)=>{const inn=i?ease(0,1,x-i+1):1,out=clamp(x-i);im.style.clipPath=i?`circle(${inn*125}% at ${i%2?82:18}% 78%)`:'none';im.style.transform=`scale(${lerp(1.35,1,inn)+out*.25})`})},
 ring(p){const n=items.length,x=clamp(p*1.1-.04)*(n-1),i=Math.min(n-2,Math.floor(x)),deg=lerp(stops[i],stops[i+1],ease(.12,.88,x-i));drum.style.transform=`translateZ(${-radius}px) rotateX(-4deg) rotateY(${-deg}deg)`;
@@ -104,7 +124,7 @@ const tick=now=>{requestAnimationFrame(tick);const H=innerHeight,dt=Math.min(60,
 for(const s of scenes){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>H+50){s.p=r.top>0?0:1;continue}const pin=s.el.firstElementChild.offsetHeight,t=clamp(-r.top/Math.max(1,r.height-pin));s.p=Math.abs(t-s.p)<.0004?t:lerp(s.p,t,k);draw[s.id](s.p,now)}
 for(const h of heads){const r=h.el.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const v=clamp((H-(h.low?e0(h.el):r.top))/(H*(h.low?1.1:.55))),st=Math.round(lerp(50,150,v*v*(3-2*v)));if(st!==h.st){h.st=st;h.el.style.fontStretch=st+'%'}}
 const fr=rows.getBoundingClientRect();if(fr.bottom>0&&fr.top<H){const q=(H-fr.top)/(H+fr.height);rw.forEach((r,i)=>{const w=r.scrollWidth/3,x=q*w*.95+now*.018;r.style.transform=`translateX(${i?-w+x%w:-(x%w)}px)`})}
-const f=film.getBoundingClientRect();if(f.bottom>0&&f.top<H){const q=(f.top+f.height/2-H/2)/H;film.firstElementChild.style.transform=`rotateY(${clamp(q*50,-32,32)}deg) rotateX(${clamp(q*-14,-10,10)}deg)`}
+const f=film.getBoundingClientRect();if(f.bottom>0&&f.top<H){const q=(f.top+f.height/2-H/2)/H;const turn=innerWidth>760;[...film.children].forEach((c,i)=>c.style.transform=turn?`translateY(${clamp(q,0,1)*(60+i*90)}px) rotateY(${clamp(q*50+(i-1)*-8*Math.abs(q),-32,32)}deg) rotateX(${clamp(q*-14,-10,10)}deg)`:`rotateX(${clamp(q*-14,-10,10)}deg)`)}
 for(const b of bars){const r=b.getBoundingClientRect();if(r.bottom>0&&r.top<H*1.1)b.style.transform=`scaleX(${ease(1,.62,r.top/H)})`}
 };
 requestAnimationFrame(tick);
