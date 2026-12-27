@@ -1,38 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hawk Arts collaboration</title>
-<meta name="description" content="Hawk Arts, a drone photography collaborator of Anything Everything.">
-<meta name="claude:search" content="A one-screen collaborator page with a link to the Hawk Arts Instagram profile. Black page with an illustrated hawk flying across a red sun.">
-<link rel="stylesheet" href="../../glass.css">
-<style>
-:root{color-scheme:dark;background:#000}*{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:none;color:#fff;font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-nav,footer{padding:16px max(5vw,16px);display:flex;flex-wrap:wrap;gap:4px 24px}nav{border-bottom:1px solid #2a2a2c}
-a{color:inherit;font-weight:600}nav a,footer a{display:inline-block;padding:10px 0;text-decoration:none}
-main{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:36px;align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:1280px;width:100%;margin:auto}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.03;letter-spacing:-.035em;margin:0}p{margin:18px 0 0;max-width:52ch}
-.go{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 24px;border-radius:24px;background:#2997ff;color:#000;text-decoration:none}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-/* hawk across the sun */
-.art{aspect-ratio:4/5;max-height:620px;width:100%;border-radius:16px;overflow:hidden;background:#f3dfb8}
-.art svg{display:block;width:100%;height:100%}
-footer{border-top:1px solid #2a2a2c}
-/* gallery: add <img src="photos/NAME.jpg" alt="..."> inside .shots when the studio sends photos */
-.shots:empty{display:none}.shots{columns:3 260px;column-gap:12px;padding:0 max(5vw,16px) 56px;max-width:1280px;margin:auto}.shots img{display:block;width:100%;height:auto;margin-bottom:12px;border-radius:8px}
-main{padding-top:104px}.card{padding:clamp(24px,3.4vw,48px);border-radius:36px}.art{border-radius:36px}.list li{border-color:#ffffff40}footer{border-color:#ffffff30}.go{border-radius:28px;min-height:54px}
-</style></head><body>
-<div class="lgfield" aria-hidden="true"><i style="--c:#2997ff"></i><i style="--c:#ff7a2a"></i></div>
+<title>Hawk Arts</title>
+<meta name="description" content="Drone shots, reels and newborn photography by Hawk Arts, a collaborator of Anything Everything.">
+<meta name="claude:search" content="A drone photography page that opens above a sea of clouds at sunrise; scrolling descends through haze to a temple among rocks, then to a city at night.">
+<meta property="og:title" content="Hawk Arts"><meta property="og:description" content="Drone shots, reels and newborn photography by Hawk Arts, a collaborator of Anything Everything."><meta property="og:type" content="website"><meta property="og:url" content="https://anyeverything.online/collaborations/hawk-arts/"><meta property="og:image" content="https://anyeverything.online/collaborations/hawk-arts/photos/clouds.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../glass.css"><link rel="stylesheet" href="../work.css">
+<style>body{--bg:#0b0d12;--ink:#fff}.haze{background:radial-gradient(closest-side,#fff0dc,#e9b98a00);transform:scale(2.4);opacity:0}
+.stage::after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(#0006,#0000 34%,#0000 60%,#000a);pointer-events:none}
+#land{color:#fff}#thal{background:#1f5a3a}#hire{background:#f4b46a;color:#1d0f05}
+.salem{object-position:76% 50%;filter:brightness(1.7)}
+.still .temple,.still .salem,.still #t2,.still #t3{display:none}</style></head><body>
 <nav class="lg dark lgbar"><a href="https://anyeverything.online/">← Anything Everything</a><a href="../../portfolio/">Portfolio</a></nav>
-<main><div class="card lg"><h1>Hawk Arts</h1>
-<p>Drone shots from above, by one of Anything Everything’s collaborators.</p>
-<a class="go lg blue" href="https://www.instagram.com/hawk__arts/" rel="noopener">See their work on Instagram</a></div>
-<div class="art"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a hawk flying across a red sun above hills">
-<rect width="400" height="500" fill="#f3dfb8"/><circle cx="205" cy="205" r="135" fill="#e03a22"/>
-<path d="M0 400 70 345 130 385 215 320 290 380 345 350 400 390V500H0Z" fill="#b9682f"/><path d="M0 450 90 400 170 440 260 395 400 455V500H0Z" fill="#3b1d14"/>
-<g fill="#1c1210"><path d="M200 218C176 184 128 160 80 158 58 157 34 163 14 176L42 178 22 192 52 190 36 206 66 202 54 218 84 212 76 228 106 220 102 234 134 226C156 228 176 236 188 250Z"/><path d="M200 218C224 184 272 160 320 158 342 157 366 163 386 176L358 178 378 192 348 190 364 206 334 202 346 218 316 212 324 228 294 220 298 234 266 226C244 228 224 236 212 250Z"/><path d="M200 182C211 184 218 193 218 205L216 252C214 266 210 274 208 280L226 322 210 314 200 328 190 314 174 322 192 280C190 274 186 266 184 252L182 205C182 193 189 184 200 182Z"/></g>
-<path d="M194 184 200 172 206 184 200 190Z" fill="#f0a51e"/><g fill="#8a4a26"><path d="M150 196 96 176 160 206ZM250 196 304 176 240 206ZM192 222 200 232 208 222 200 262Z"/></g>
-</svg></div></main>
-<div class="shots"></div>
-<footer><a href="mailto:ae@anyeverything.com">ae@anyeverything.com</a></footer>
-<a href="https://wa.me/918096401111" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" style="position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300a.400.400 0 0 0 0-.400c0-.100-.600-1.400-.800-1.900s-.400-.400-.600-.400h-.500a.900.900 0 0 0-.700.300 2.800 2.800 0 0 0-.900 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c1.600.700 2.200.700 3 .600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.400-.300Z"/></svg></a>
-<script src="../../glass.js"></script></body></html>
+<div class="trip"><div class="stage">
+<img class="ly salem" src="photos/salem.jpg" alt="Salem from the air at night, with fireworks among the city lights">
+<img class="ly temple" src="photos/temple.jpg" alt="A temple among rocks and trees, seen from a drone">
+<img class="ly clouds" src="photos/clouds.jpg" alt="Sunrise above a sea of clouds">
+<div class="ly haze" aria-hidden="true"></div>
+<div class="say low" id="name-t"><h1>Hawk Arts</h1><p>Drone shots by Ganesh Doss. This one is above the clouds in Kodaikanal.</p></div>
+<div class="say low" id="t2"><p>Vadajambunathar Temple, Thiruvellarai</p></div>
+<div class="say low" id="t3"><p>Diwali night, Salem</p></div></div></div>
+<section class="set" id="thal"><h2>On set</h2><p>With the team of Thalavian, a micro drama series.</p><div class="grid"><figure class="l"><img src="photos/set-4.jpg" width="1080" height="810" loading="lazy" alt="Camera operator pointing across a green field, holding a stabilised camera"></figure><figure class="s"><img src="photos/set-3.jpg" width="1080" height="810" loading="lazy" alt="Two crew members watching the shot beside a cinema camera"></figure><figure class="t h"><img src="photos/set-2.jpg" width="1080" height="810" loading="lazy" alt="Film crew working in a village street"></figure><figure class="t h"><img src="photos/set-1.jpg" width="1080" height="810" loading="lazy" alt="Actors seated on a porch under evening light"></figure><figure class="t"><img src="photos/set-5.jpg" width="1080" height="810" loading="lazy" alt="Two actors talking on the porch of a village house"></figure></div></section>
+<section class="set" id="hire"><h2>Book Hawk Arts</h2><div class="jobs"><div><h3>Drone shots</h3><p>Places, temples, events and landscapes from the air.</p></div><div><h3>Reels and short videos</h3><p>Shoot and edit for creators and businesses.</p></div><div><h3>Newborn photography</h3><p>Baby photo sessions with edited pictures.</p></div></div>
+<a class="go lg" href="https://wa.me/918096401111?text=Hi%20Anything%20Everything%2C%20I%20want%20to%20book%20Hawk%20Arts%20for%20a%20shoot." target="_blank" rel="noopener">Book on WhatsApp</a><a class="ig" href="https://www.instagram.com/hawk__arts/" target="_blank" rel="noopener">Hawk Arts on Instagram</a></section>
+<a class="wa" href="https://wa.me/918096401111?text=Hi%20Anything%20Everything%2C%20I%20want%20to%20book%20Hawk%20Arts%20for%20a%20shoot." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300a.400.400 0 0 0 0-.400c0-.100-.600-1.400-.800-1.900s-.400-.400-.600-.400h-.500a.900.900 0 0 0-.700.300 2.800 2.800 0 0 0-.900 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c1.600.700 2.200.700 3 .600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.400-.300Z"/></svg></a>
+<script>(()=>{const q=s=>document.querySelector(s),L=['.clouds','.temple','.salem'].map(q),T=['#t2','#t3'].map(q),z=q('.haze'),n=q('#name-t'),c=(p,a,b)=>{p=Math.min(1,Math.max(0,(p-a)/(b-a)));return p*p*(3-2*p)};
+// each cut happens inside the haze
+const A=.34,B=.7;window.scene=(p)=>{L[0].style.transform=`scale(${1.04*Math.pow(2.1,c(p,0,A+.06))})`;L[0].style.opacity=1-c(p,A-.05,A+.05);
+L[1].style.transform=`scale(${1.5*Math.pow(.72,c(p,A-.06,.56))*Math.pow(1.7,c(p,.54,B+.06))})`;L[1].style.opacity=1-c(p,B-.05,B+.05);
+L[2].style.transform=`scale(${1.3-.3*c(p,B-.06,1)})`;const h=(m,w)=>Math.max(0,1-Math.abs(p-m)/w);z.style.opacity=Math.max(.85*h(A,.1),.4*h(B,.08));
+n.style.opacity=1-c(p,.14,.28);T[0].style.opacity=c(p,.42,.48)*(1-c(p,.58,.64));T[1].style.opacity=c(p,.78,.85)}})()</script><script src="../work.js"></script><script src="../../glass.js"></script></body></html>
