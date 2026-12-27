@@ -379,6 +379,15 @@
             <h1 id="cat-title" class="text-6xl md:text-[9rem] font-bold tracking-tighter mb-6 leading-none drop-shadow-2xl">Division</h1>
             <p id="cat-desc" class="text-2xl md:text-4xl text-gray-400 mb-24 max-w-4xl font-light leading-tight">Details load here.</p>
 
+            <div class="mb-24" id="skill-block" hidden>
+                <h3 class="text-2xl font-bold mb-8 text-white tracking-tight">In-House Expertise</h3>
+                <div class="glass-panel p-8 md:p-12 rounded-[30px]">
+                    <h4 id="skill-title" class="font-bold text-3xl md:text-5xl text-white mb-4 tracking-tight"></h4>
+                    <p id="skill-text" class="text-lg md:text-xl text-gray-300 mb-8 font-light max-w-3xl"></p>
+                    <ul id="skill-tools" class="flex flex-wrap gap-x-8 gap-y-3 text-lg font-semibold text-white"></ul>
+                </div>
+            </div>
+
             <div class="mb-32" id="collab-block">
                 <h3 class="text-2xl font-bold mb-8 text-white tracking-tight">Featured Collaborators</h3>
                 <div id="collab-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 perspective-1000">
@@ -589,7 +598,9 @@
             software: {
                 title: "Software.",
                 desc: "Enterprise architecture, full-stack web solutions, and high-conversion digital marketing campaigns engineered for absolute scale.",
+                skill: { title: "Automation Testing", text: "Automated UI testing for web applications, with over 2 years of hands-on experience.", tools: ["Playwright", "JavaScript", "TypeScript", "Jenkins", "GitLab CI/CD"] },
                 collabs: [
+                    { name: "Shancom Solutions", role: "Custom Software, Healthcare Platforms and Business Systems", link: "collaborations/shancom-solutions/", cta: "View Services" }
                 ]
             },
             photography: {
@@ -640,6 +651,13 @@
                         document.getElementById('cat-title').innerText = data.title;
                         document.getElementById('cat-desc').innerText = data.desc;
                         
+                        document.getElementById('skill-block').hidden = !data.skill;
+                        if (data.skill) {
+                            document.getElementById('skill-title').innerText = data.skill.title;
+                            document.getElementById('skill-text').innerText = data.skill.text;
+                            document.getElementById('skill-tools').innerHTML = data.skill.tools.map(t => `<li>${t}</li>`).join('');
+                        }
+
                         const grid = document.getElementById('collab-grid');
                         grid.innerHTML = '';
                         document.getElementById('collab-block').hidden = !data.collabs.length;
@@ -649,7 +667,7 @@
                                     <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
                                     <h4 class="font-bold text-3xl text-white mb-2 group-hover:scale-105 transform origin-left transition-transform duration-500">${collab.name}</h4>
                                     <p class="text-lg text-gray-400 mb-8 font-light">${collab.role}</p>
-                                    <a href="${collab.link}" class="text-white font-semibold flex items-center gap-2 group-hover:gap-5 transition-all duration-500">View Portfolio <span class="text-xl">&rarr;</span></a>
+                                    <a href="${collab.link}" class="text-white font-semibold flex items-center gap-2 group-hover:gap-5 transition-all duration-500">${collab.cta || "View Portfolio"} <span class="text-xl">&rarr;</span></a>
                                 </div>
                             `;
                         });
@@ -671,7 +689,7 @@
             e.preventDefault();
             const v = id => document.getElementById(id);
             const scope = v("req-scope");
-            const text = "Hello Anything Everything, I have a project request.\n\nName: " + v("req-name").value.trim() + "\nEmail: " + v("req-email").value.trim() + "\nScope: " + scope.options[scope.selectedIndex].text;
+            const text = "Hello Anything Everything, I have a project request.\n\nDivision: " + v("cat-title").textContent.replace(".", "") + "\nName: " + v("req-name").value.trim() + "\nEmail: " + v("req-email").value.trim() + "\nScope: " + scope.options[scope.selectedIndex].text;
             const url = "https://wa.me/918096401111?text=" + encodeURIComponent(text);
             v("req-link").href = url;
             v("req-status").hidden = false;
