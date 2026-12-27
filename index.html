@@ -24,6 +24,7 @@
             }
         }
     </script>
+    <link rel="stylesheet" href="glass.css">
     <style>
         body { background-color: #000000; color: #ffffff; overflow-x: hidden; margin: 0; }
         
@@ -34,23 +35,10 @@
 
         /* VisionOS Ultra-Glass */
         .glass-panel {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 100%);
-            backdrop-filter: saturate(200%) blur(50px);
-            -webkit-backdrop-filter: saturate(200%) blur(50px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            border-left: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
             transform-style: preserve-3d;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
         }
 
-        .glass-nav {
-            background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: saturate(200%) blur(40px);
-            -webkit-backdrop-filter: saturate(200%) blur(40px);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
 
         /* SPA View Management */
         .view-section { display: none; opacity: 0; transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -66,7 +54,7 @@
         .reveal-up.in-view { 
             opacity: 1; 
             transform: translateY(0) scale(1); 
-            filter: blur(0px);
+            filter: none;
         }
 
         /* Floating Hardware with 3D Depth */
@@ -93,26 +81,9 @@
         .scroll-section { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; position: relative; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.03); }
 
         /* Apple-style Buttons */
-        .btn-apple { 
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
-            backdrop-filter: blur(20px); 
-            border: 1px solid rgba(255, 255, 255, 0.2); 
-            color: white; 
-            padding: 18px 48px; 
-            border-radius: 40px; 
-            font-size: 1.1rem; 
-            font-weight: 600; 
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        .btn-apple:hover { 
-            background: #ffffff; 
-            color: #000000; 
-            transform: scale(1.05) translateY(-2px); 
-            box-shadow: 0 20px 40px rgba(255,255,255,0.2);
-        }
+        .btn-apple { color: #fff; padding: 18px 48px; border-radius: 40px; font-size: 1.1rem; font-weight: 600; }
 
-        .input-premium { width: 100%; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; color: white; font-size: 1.1rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); backdrop-filter: blur(20px); }
+        .input-premium { width: 100%; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.28); box-shadow: inset 0 2px 8px rgba(0,0,0,.35); border-radius: 18px; padding: 20px; color: white; font-size: 1.1rem; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); backdrop-filter: blur(20px); }
         .input-premium:focus { outline: none; border-color: #2997ff; box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.2); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
 
         /* Dynamic Background Glow */
@@ -126,6 +97,25 @@
             transform: translate(-50%, -50%);
             z-index: 0;
             pointer-events: none;
+        }
+
+        /* Coloured light behind each division, so the glass has something to bend */
+        .scroll-section::before { content: ''; position: absolute; inset: -20%; pointer-events: none; animation: tint 16s ease-in-out infinite alternate;
+            background: radial-gradient(38% 34% at 32% 62%, var(--a, transparent), transparent), radial-gradient(34% 32% at 70% 72%, var(--b, transparent), transparent); opacity: .5; }
+        @keyframes tint { to { transform: translate(6%, -5%) scale(1.12); } }
+        #category-view .lgfield { position: absolute; }
+        /* Division menu: one glass bar, with a drop of glass that slides to the open division */
+        #main-nav { width: min(1120px, calc(100vw - 24px)); }
+        .divs { display: flex; position: relative; }
+        .divs button { position: relative; z-index: 1; padding: 13px 15px; font-size: 14px; font-weight: 600; color: #fff; border-radius: 99px; white-space: nowrap; }
+        .divs button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+        .drop { position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 99px; background: rgba(255,255,255,.22); box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 -1px 1px rgba(255,255,255,.35); transition: left .7s cubic-bezier(.2,1.5,.35,1), width .55s cubic-bezier(.2,1.3,.35,1), opacity .3s; }
+        #tabs { display: none; }
+        @media (max-width: 767px) {
+            #tabs { display: block; position: fixed; z-index: 55; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); border-radius: 99px; padding: 4px; }
+            #tabs .divs { justify-content: space-between; } #tabs .divs button { flex: 1 1 auto; padding: 14px 3px; font-size: clamp(11.5px, 3.3vw, 14px); }
+            #wa { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 70px) !important; }
+            body { padding-bottom: 76px; }
         }
 
         /* ===== Motion upgrade ===== */
@@ -162,7 +152,7 @@
         #cursor.hover { width: 80px; height: 80px; margin: -40px 0 0 -40px; background: #fff; }
 
         @media (prefers-reduced-motion: reduce) {
-            .grain, .aurora, .marquee-track, .float { animation: none; }
+            .grain, .aurora, .marquee-track, .float, .scroll-section::before { animation: none; } .drop { transition: none; }
         }
     </style>
 </head>
@@ -194,22 +184,16 @@
     </svg>
 
     <!-- Global Navigation -->
-    <nav class="glass-nav fixed top-0 w-full z-50 transition-all duration-500" id="main-nav">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <nav class="lg dark lgbar" id="main-nav">
+        <div class="max-w-7xl mx-auto pl-4 pr-5 py-1.5 flex justify-between items-center">
             <button onclick="navigate('home')" class="hover:opacity-80 transition transform hover:scale-105 duration-300">
                 <img src="IMG_0296 (1).jpeg" alt="AE Logo" class="h-10 w-auto object-contain rounded-md shadow-[0_0_15px_rgba(255,255,255,0.1)]">
             </button>
-            <div id="nav-links" class="hidden md:flex gap-8 text-xs font-bold tracking-widest text-gray-500 uppercase">
-                <button onclick="navigate('software')" class="hover:text-white transition duration-300">Software</button>
-                <button onclick="navigate('photography')" class="hover:text-white transition duration-300">Photo</button>
-                <button onclick="navigate('media')" class="hover:text-white transition duration-300">Media</button>
-                <button onclick="navigate('food')" class="hover:text-white transition duration-300">Food</button>
-                <button onclick="navigate('fashion')" class="hover:text-white transition duration-300">Fashion</button>
-                <button onclick="navigate('consultancy')" class="hover:text-white transition duration-300">Consult</button>
-            </div>
-            <a href="portfolio/" class="text-xs font-bold tracking-widest uppercase text-aeAccent hover:text-white transition duration-300 py-3">Portfolio</a>
+            <div id="nav-links" class="hidden md:block"><div class="divs"><span class="drop"></span><button type="button" data-v="software" onclick="navigate('software')">Software</button><button type="button" data-v="photography" onclick="navigate('photography')">Photo</button><button type="button" data-v="media" onclick="navigate('media')">Media</button><button type="button" data-v="food" onclick="navigate('food')">Food</button><button type="button" data-v="fashion" onclick="navigate('fashion')">Fashion</button><button type="button" data-v="consultancy" onclick="navigate('consultancy')">Consult</button></div></div>
+            <a href="portfolio/" class="text-sm font-semibold text-white py-3">Portfolio</a>
         </div>
     </nav>
+    <nav id="tabs" class="lg dark" aria-label="Divisions"><div class="divs"><span class="drop"></span><button type="button" data-v="software" onclick="navigate('software')">Software</button><button type="button" data-v="photography" onclick="navigate('photography')">Photo</button><button type="button" data-v="media" onclick="navigate('media')">Media</button><button type="button" data-v="food" onclick="navigate('food')">Food</button><button type="button" data-v="fashion" onclick="navigate('fashion')">Fashion</button><button type="button" data-v="consultancy" onclick="navigate('consultancy')">Consult</button></div></nav>
 
     <!-- MAIN FEED -->
     <main id="home-feed" class="view-section active">
@@ -241,7 +225,7 @@
         </div></div>
 
         <!-- 1. SOFTWARE SECTION -->
-        <section class="scroll-section bg-aeTitanium">
+        <section style="--a:#2997ff;--b:#5b3bff" class="scroll-section bg-aeTitanium">
             <div class="z-10 max-w-4xl px-4 flex flex-col items-center">
                 <div class="hardware-icon tilt-effect float mb-12">
                     <svg width="200" height="200" viewBox="0 0 100 100" fill="none" stroke="url(#metal)" stroke-width="2" class="drop-shadow-[0_20px_40px_rgba(41,151,255,0.2)]">
@@ -253,12 +237,12 @@
                 </div>
                 <h2 class="reveal-up text-[14vw] md:text-[8rem] font-bold tracking-tighter mb-4 leading-none text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-500">Software.</h2>
                 <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-12 font-light">Pro-level architecture. Hyper-converting digital experiences engineered for absolute scale.</p>
-                <div class="reveal-up delay-200"><button onclick="navigate('software')" class="btn-apple">Explore Division &rarr;</button></div>
+                <div class="reveal-up delay-200"><button onclick="navigate('software')" class="btn-apple lg">Explore Division &rarr;</button></div>
             </div>
         </section>
 
         <!-- 2. PHOTOGRAPHY SECTION -->
-        <section class="scroll-section bg-aeDark">
+        <section style="--a:#ff375f;--b:#7a2bff" class="scroll-section bg-aeDark">
             <div class="z-10 max-w-4xl px-4 flex flex-col items-center">
                 <div class="hardware-icon tilt-effect float mb-12">
                     <svg width="200" height="200" viewBox="0 0 100 100" class="drop-shadow-[0_20px_40px_rgba(255,255,255,0.1)]">
@@ -272,24 +256,24 @@
                 </div>
                 <h2 class="reveal-up text-[14vw] md:text-[8rem] font-bold tracking-tighter mb-4 leading-none text-transparent bg-clip-text bg-gradient-to-b from-gray-200 to-gray-700">Photography.</h2>
                 <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-12 font-light">Cinematic precision. We capture the unseen through high-end commercial and fashion lenses.</p>
-                <div class="reveal-up delay-200"><button onclick="navigate('photography')" class="btn-apple">Explore Division &rarr;</button></div>
+                <div class="reveal-up delay-200"><button onclick="navigate('photography')" class="btn-apple lg">Explore Division &rarr;</button></div>
             </div>
         </section>
 
         <!-- MEDIA SECTION -->
-        <section class="scroll-section bg-aeTitanium">
+        <section style="--a:#ff8a2a;--b:#b3261e" class="scroll-section bg-aeTitanium">
             <div class="z-10 max-w-4xl px-4 flex flex-col items-center">
                 <div class="hardware-icon tilt-effect float mb-12">
                     <svg width="200" height="200" viewBox="0 0 200 260" fill="none" aria-hidden="true"><ellipse cx="80" cy="194" rx="56" ry="38" transform="rotate(-24 80 194)" stroke="#fff3e2" stroke-width="22"/><path d="M137 178V14" stroke="#fff3e2" stroke-width="16" stroke-linecap="round"/><rect x="101" y="52" width="72" height="34" rx="8" fill="#ffae4a"/><path d="M111 69h52" stroke="#1b0e07" stroke-width="5"/></svg>
                 </div>
                 <h2 class="reveal-up text-[14vw] md:text-[8rem] font-bold tracking-tighter mb-4 leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#ffd08a] to-[#a8622a]">Media.</h2>
                 <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-12 font-light">Music, voice and sound for films, reels and ads.</p>
-                <div class="reveal-up delay-200"><button onclick="navigate('media')" class="btn-apple">Explore Division &rarr;</button></div>
+                <div class="reveal-up delay-200"><button onclick="navigate('media')" class="btn-apple lg">Explore Division &rarr;</button></div>
             </div>
         </section>
 
         <!-- 3. FOOD SECTION -->
-        <section class="scroll-section bg-[#0a0500]">
+        <section style="--a:#ff9f0a;--b:#d6421b" class="scroll-section bg-[#0a0500]">
             <div class="ambient-glow bg-[radial-gradient(circle,rgba(255,159,10,0.05)_0%,transparent_50%)]"></div>
             <div class="z-10 max-w-4xl px-4 flex flex-col items-center">
                 <div class="hardware-icon tilt-effect float mb-12">
@@ -301,12 +285,12 @@
                 </div>
                 <h2 class="reveal-up text-[14vw] md:text-[8rem] font-bold tracking-tighter mb-4 leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#ff9f0a] to-[#8b5a00]">Food.</h2>
                 <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-12 font-light">Culinary excellence. From bespoke enterprise catering to masterfully crafted signature dishes.</p>
-                <div class="reveal-up delay-200"><button onclick="navigate('food')" class="btn-apple">Explore Division &rarr;</button></div>
+                <div class="reveal-up delay-200"><button onclick="navigate('food')" class="btn-apple lg">Explore Division &rarr;</button></div>
             </div>
         </section>
 
         <!-- 4. FASHION SECTION -->
-        <section class="scroll-section bg-[#0a0003]">
+        <section style="--a:#bf5af2;--b:#ff375f" class="scroll-section bg-[#0a0003]">
             <div class="ambient-glow bg-[radial-gradient(circle,rgba(255,55,95,0.05)_0%,transparent_50%)]"></div>
             <div class="z-10 max-w-4xl px-4 flex flex-col items-center">
                 <div class="hardware-icon tilt-effect float mb-12">
@@ -318,7 +302,7 @@
                 </div>
                 <h2 class="reveal-up text-[14vw] md:text-[8rem] font-bold tracking-tighter mb-4 leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#ff375f] to-[#8b0020]">Fashion.</h2>
                 <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-12 font-light">Modern elegance redefined. Curated apparel and bespoke styling for the discerning individual.</p>
-                <div class="reveal-up delay-200"><button onclick="navigate('fashion')" class="btn-apple">Explore Division &rarr;</button></div>
+                <div class="reveal-up delay-200"><button onclick="navigate('fashion')" class="btn-apple lg">Explore Division &rarr;</button></div>
             </div>
         </section>
 
@@ -328,7 +312,7 @@
         </div></div>
 
         <!-- 5. CONSULTANCY SECTION (With AI Tool embedded) -->
-        <section class="scroll-section bg-aeTitanium relative z-0">
+        <section style="--a:#30d158;--b:#0a7f8c" class="scroll-section bg-aeTitanium relative z-0">
             <div class="ambient-glow bg-[radial-gradient(circle,rgba(48,209,88,0.05)_0%,transparent_50%)] z-[-1]"></div>
             <div class="z-10 max-w-5xl px-4 flex flex-col items-center w-full">
                 <div class="hardware-icon tilt-effect float mb-12">
@@ -345,11 +329,11 @@
                 <p class="reveal-up delay-100 text-xl md:text-2xl text-gray-400 mb-10 font-light text-center">Visionary strategies. We provide the operational roadmap to scale your enterprise to the apex.</p>
                 
                 <div class="reveal-up delay-200 mb-16">
-                    <button onclick="navigate('consultancy')" class="btn-apple">Explore Division &rarr;</button>
+                    <button onclick="navigate('consultancy')" class="btn-apple lg">Explore Division &rarr;</button>
                 </div>
 
                 <!-- 🚀 PREMIUM AI TOOL EMBED (VisionOS Style) -->
-                <div class="reveal-up delay-300 w-full glass-panel tilt-effect p-10 md:p-14 rounded-[40px] text-center mt-4 group hover:shadow-[0_40px_100px_rgba(48,209,88,0.15)] relative overflow-hidden">
+                <div class="reveal-up delay-300 w-full glass-panel lg tilt-effect p-10 md:p-14 rounded-[40px] text-center mt-4 group hover:shadow-[0_40px_100px_rgba(48,209,88,0.15)] relative overflow-hidden">
                     
                     <!-- Inner Glass Glare -->
                     <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/40 to-transparent"></div>
@@ -381,11 +365,12 @@
     </main>
 
     <!-- ================= DYNAMIC CATEGORY VIEW (Inner Pages) ================= -->
-    <main id="category-view" class="view-section pt-32 pb-20 min-h-screen bg-aeDark relative overflow-hidden">
+    <main id="category-view" class="view-section pt-32 pb-20 min-h-screen relative overflow-hidden">
+        <div class="lgfield" id="cat-light" aria-hidden="true" style="z-index:0"><i></i><i></i></div>
         <div class="ambient-glow bg-[radial-gradient(circle,rgba(255,255,255,0.03)_0%,transparent_60%)]"></div>
         
         <div class="max-w-6xl mx-auto px-6 relative z-10">
-            <button onclick="navigate('home')" class="text-gray-300 hover:text-white transition font-bold text-xs uppercase tracking-widest mb-16 flex items-center gap-3 glass-panel px-8 py-4 rounded-full w-fit transform hover:scale-105 duration-300">
+            <button onclick="navigate('home')" class="text-gray-300 hover:text-white transition font-bold text-xs uppercase tracking-widest mb-16 flex items-center gap-3 glass-panel lg px-8 py-4 rounded-full w-fit transform hover:scale-105 duration-300">
                 &larr; Back to Master Feed
             </button>
             
@@ -394,7 +379,7 @@
 
             <div class="mb-24" id="skill-block" hidden>
                 <h3 class="text-2xl font-bold mb-8 text-white tracking-tight">In-House Expertise</h3>
-                <div class="glass-panel p-8 md:p-12 rounded-[30px]">
+                <div class="glass-panel lg p-8 md:p-12 rounded-[30px]">
                     <h4 id="skill-title" class="font-bold text-3xl md:text-5xl text-white mb-4 tracking-tight"></h4>
                     <p id="skill-text" class="text-lg md:text-xl text-gray-300 mb-8 font-light max-w-3xl"></p>
                     <ul id="skill-tools" class="flex flex-wrap gap-x-8 gap-y-3 text-lg font-semibold text-white"></ul>
@@ -409,7 +394,7 @@
             </div>
 
             <!-- Ultra-Glass Premium Intake Form -->
-            <div class="glass-panel tilt-effect p-8 md:p-16 rounded-[40px] relative overflow-hidden">
+            <div class="glass-panel lg tilt-effect p-8 md:p-16 rounded-[40px] relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
                 <h3 class="text-4xl md:text-5xl font-bold mb-12 tracking-tight">Initiate Project Request</h3>
                 <form id="contact-form" onsubmit="sendToWhatsApp(event)" class="space-y-8 relative z-10">
@@ -651,8 +636,20 @@
             }
         };
 
+        const lights = {'software': ['#2997ff', '#5b3bff'], 'photography': ['#ff375f', '#7a2bff'], 'media': ['#ff8a2a', '#b3261e'], 'food': ['#ff9f0a', '#d6421b'], 'fashion': ['#bf5af2', '#ff375f'], 'consultancy': ['#30d158', '#0a7f8c']};
+        function slideDrop(id) {
+            document.querySelectorAll('.divs').forEach(d => {
+                const b = d.querySelector(`[data-v="${id}"]`), k = d.querySelector('.drop');
+                d.querySelectorAll('button').forEach(x => x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+                k.style.opacity = b ? 1 : 0;
+                if (b && b.offsetWidth) { k.style.left = b.offsetLeft + 'px'; k.style.width = b.offsetWidth + 'px'; }
+            });
+            const l = lights[id]; if (l) document.querySelectorAll('#cat-light i').forEach((x, i) => x.style.setProperty('--c', l[i]));
+        }
+
         // SPA Navigation Logic
         function navigate(viewId) {
+            slideDrop(viewId);
             document.querySelectorAll('.view-section').forEach(el => {
                 el.style.opacity = '0';
                 setTimeout(() => el.classList.remove('active'), 400); // Wait for fade out
@@ -683,7 +680,7 @@
                         document.getElementById('collab-block').hidden = !data.collabs.length;
                         data.collabs.forEach((collab) => {
                             grid.innerHTML += `
-                                <div class="glass-panel tilt-effect p-10 rounded-[30px] hover:bg-white/5 transition-colors group cursor-pointer overflow-hidden relative">
+                                <div class="glass-panel lg tilt-effect p-10 rounded-[30px] hover:bg-white/5 transition-colors group cursor-pointer overflow-hidden relative">
                                     <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
                                     <h4 class="font-bold text-3xl text-white mb-2 group-hover:scale-105 transform origin-left transition-transform duration-500">${collab.name}</h4>
                                     <p class="text-lg text-gray-400 mb-8 font-light">${collab.role}</p>
@@ -716,6 +713,7 @@
             window.open(url, "_blank", "noopener");
         }
     </script>
-<a href="https://wa.me/918096401111" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" style="position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300a.400.400 0 0 0 0-.400c0-.100-.600-1.400-.800-1.900s-.400-.400-.600-.400h-.500a.900.900 0 0 0-.700.300 2.800 2.800 0 0 0-.900 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c1.600.700 2.200.700 3 .600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.400-.300Z"/></svg></a>
+<a id="wa" href="https://wa.me/918096401111" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" style="position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300a.400.400 0 0 0 0-.400c0-.100-.600-1.400-.800-1.900s-.400-.400-.600-.400h-.500a.900.900 0 0 0-.700.300 2.800 2.800 0 0 0-.900 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c1.600.700 2.200.700 3 .600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.400-.300Z"/></svg></a>
+<script src="glass.js"></script>
 </body>
 </html>

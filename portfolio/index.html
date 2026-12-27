@@ -4,6 +4,7 @@
 <title>Satyanarayana Murthy portfolio</title>
 <meta name="claude:search" content="A photography, video, website and graphic design portfolio told in motion. Photos burst into thousands of light points and form the next picture as you scroll, products turn on a 3D ring, concert photos flip like a billboard, and a laptop plays a website tour. Black page with bold blue, teal, saffron and cream sections, like a studio showreel site.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Inter:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../glass.css">
 <style>
 @font-face{font-family:Anybody;src:url(fonts/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
 :root{color-scheme:dark;--vh:100vh}
@@ -122,13 +123,14 @@ html:not(.m) :is(#places,#ring,#live) h2{padding:48px max(4vw,16px) 0}
 @media (prefers-reduced-motion:reduce){.stage *{animation:none!important}}
 
 
+button.lg{color:#fff;border-radius:24px;min-height:48px}.go.lg{border-radius:26px;min-height:52px}
 </style></head><body>
-<nav><a href="../">← Anything Everything</a><a href="#contact">Contact</a></nav>
+<nav class="lg dark lgbar"><a href="../">← Anything Everything</a><a href="#contact">Contact</a></nav>
 <section id="hero"><div class="pin"><canvas id="gl" aria-hidden="true"></canvas>
 <div class="who"><h1 aria-label="Malladi Satyanarayana Murthy"><span>Malladi</span><span>Satyanarayana</span><span>Murthy</span></h1><p>Websites, photography, reels, logo animation and social media design. Based in Hyderabad.</p></div>
 <div class="lab" aria-hidden="true">Jewellery</div><div class="lab" aria-hidden="true">Food</div><div class="lab" aria-hidden="true">Concerts</div></div></section>
 <section id="brands"><div class="pin"><h2><span class="num">10</span> <span class="lbl">brands I work for</span></h2><ul><li data-c="#ffb52e"><b>Classic Land</b><span>Real estate reel in Hindi</span></li><li data-c="#ff8a5c"><b>NextGen Scholars</b><span>Education reel</span></li><li data-c="#ff9dbb"><b>TreatsnTrust</b><span>Pet brand logo intros and reel</span></li><li data-c="#c9b6ff"><b>Preethi Wellbeing</b><span>Wellness reels</span></li><li data-c="#8fc8ff"><b>Kalsavogue</b><span>Fashion branding and reels</span></li><li data-c="#5fd6c0"><b>RIA</b><span>Real estate posters and reel</span></li><li data-c="#a8dc6a"><b>Vignesh Mobiles</b><span>Mobile shop promo reel</span></li><li data-c="#ffd84a"><b>Infra Icon</b><span>Phone greeting with music</span></li><li data-c="#ffa84a"><b>Inventive Cafe</b><span>Animated explainer series</span></li><li data-c="#f3e8d2"><b>Bangalore Shades</b><span>Instagram brand audit</span></li></ul><p class="cap" aria-hidden="true"></p></div></section>
-<section id="web"><div class="pin"><div class="in"><div><h2>Websites</h2><h3 style="margin-top:20px">Anything Everything</h3><p>My business website, with 3D motion that follows the scroll and enquiries that open straight in WhatsApp.</p><a class="go" href="https://anyeverything.online/">Visit anyeverything.online</a></div>
+<section id="web"><div class="pin"><div class="in"><div><h2>Websites</h2><h3 style="margin-top:20px">Anything Everything</h3><p>My business website, with 3D motion that follows the scroll and enquiries that open straight in WhatsApp.</p><a class="go lg dark" href="https://anyeverything.online/">Visit anyeverything.online</a></div>
 <div class="dev"><div class="lap"><video muted loop playsinline preload="none" poster="videos/site-desktop.jpg" src="videos/site-desktop.mp4" aria-label="Scrolling tour of anyeverything.online on a laptop"></video></div><div class="mob"><video muted loop playsinline preload="none" poster="videos/site-phone.jpg" src="videos/site-phone.mp4" aria-label="The same website on a phone"></video></div></div></div></div></section>
 <section id="places"><div class="pin"><h2 class="k">Places</h2><div class="ph">
 <img src="photos/river-town.jpg" width="1500" height="840" style="--r:1.786" loading="lazy" alt="Riverside buildings below green hills">
@@ -159,14 +161,14 @@ html:not(.m) :is(#places,#ring,#live) h2{padding:48px max(4vw,16px) 0}
 <img src="photos/concert.jpg" width="1500" height="840" style="--r:1.786" loading="lazy" alt="Band on stage under white light beams">
 </div></div></section>
 <section id="logo"><div class="b"><h2 class="k">Logo intros</h2><div class="two">
-<figure><div class="stage s2" id="st1"></div><figcaption><h3>Gift unwrap</h3><button data-i="1" aria-label="Play gift unwrap again">Play</button></figcaption></figure>
-<figure><div class="stage s1" id="st0"></div><figcaption><h3>Sprinkle drop</h3><button data-i="0" aria-label="Play sprinkle drop again">Play</button></figcaption></figure>
-<figure><div class="stage s3" id="st2"></div><figcaption><h3>Chocolate drip</h3><button data-i="2" aria-label="Play chocolate drip again">Play</button></figcaption></figure></div>
+<figure><div class="stage s2" id="st1"></div><figcaption><h3>Gift unwrap</h3><button class="lg dark" data-i="1" aria-label="Play gift unwrap again">Play</button></figcaption></figure>
+<figure><div class="stage s1" id="st0"></div><figcaption><h3>Sprinkle drop</h3><button class="lg dark" data-i="0" aria-label="Play sprinkle drop again">Play</button></figcaption></figure>
+<figure><div class="stage s3" id="st2"></div><figcaption><h3>Chocolate drip</h3><button class="lg dark" data-i="2" aria-label="Play chocolate drip again">Play</button></figcaption></figure></div>
 <p style="margin-top:28px;max-width:1320px">All three are concepts for Treats n Trust. The logo, colours and type are proposals, not the brand’s official identity.</p></div></section>
 <section id="reel"><div class="b"><h2 class="k">Reels</h2><div class="reel"><div id="films"></div></div></div></section>
 <section id="exp"><div class="b"><h2 class="k">Freelance</h2><div class="pair"><div><h3>Photography</h3><p>Freelance photographer. Places, products, food and live shows.</p></div><div><h3>Editing</h3><p>Reels and videos for brands and families.</p></div><div><h3>Assisting</h3><p>Assistant photographer on freelance photo shoots.</p></div></div></div></section>
 <footer id="contact"><div class="b"><h2 class="k">Contact</h2><a class="mail" href="mailto:satyamalladi@icloud.com">satyamalladi@icloud.com</a><p><a href="https://www.behance.net/msn4empire906f" rel="noopener">More work on Behance</a></p><p>I make the reels, animations, design, audio and this website with the help of AI tools.</p></div></footer>
-<dialog aria-label="Photo"><img alt=""><button>Close</button></dialog>
+<dialog aria-label="Photo"><img alt=""><button class="lg dark">Close</button></dialog>
 <script>{
 const P='#e8476a',C='#3b2218',B='#ffd66b',M='#fff6ec',K='#7fc8a9',L='#8fb7ff';
 const heart=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">
@@ -215,4 +217,4 @@ document.getElementById('films').innerHTML=reels.map(([n,d,v])=>`<figure><video 
 }</script>
 <script src="motion.js"></script>
 <a href="https://wa.me/918096401111" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" style="position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;justify-content:center;width:58px;height:58px;padding:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45)"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.300-.400.200-.400.700-1.300a.400.400 0 0 0 0-.400c0-.100-.600-1.400-.800-1.900s-.400-.400-.600-.400h-.500a.900.900 0 0 0-.700.300 2.800 2.800 0 0 0-.900 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c1.600.700 2.200.700 3 .600a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.400-.300Z"/></svg></a>
-</body></html>
+<script src="../glass.js"></script></body></html>
