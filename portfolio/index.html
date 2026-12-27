@@ -27,6 +27,7 @@ footer{background:#0a0a0a}
 nav{padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}nav a{display:inline-block;padding:10px 0;text-decoration:none}
 .ph{columns:3;column-gap:12px}.ph img{display:block;width:100%;height:auto;margin-bottom:12px;break-inside:avoid;border-radius:8px}
 @media(max-width:800px){.ph{columns:2}}@media(max-width:480px){.ph{columns:1}}
+.films{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}.films:not(:empty){margin-bottom:32px}.films video{display:block;width:100%;aspect-ratio:9/16;background:#111;border-radius:12px;margin-bottom:12px}
 /* shared */
 .run *{animation-play-state:running}
 .a{opacity:0;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
@@ -97,7 +98,7 @@ nav{padding:16px max(5vw,16px);border-bottom:1px solid var(--line)}nav a{display
 <figure><div class="stage s1 run" id="st0"></div><figcaption><h3>Sprinkle drop</h3><button data-i="0" aria-label="Play sprinkle drop again">Play</button></figcaption></figure>
 <figure><div class="stage s3 run" id="st2"></div><figcaption><h3>Chocolate drip</h3><button data-i="2" aria-label="Play chocolate drip again">Play</button></figcaption></figure></div>
 <p style="margin-top:20px">All three are concepts for Treats n Trust. The logo, colours and type are proposals, not the brand’s official identity.</p></div></section>
-<section class="b" style="padding-top:0"><div class="w"><h2>Short reels</h2><div id="reels"></div><p>Bar length shows running time. Videos are available on request.</p></div></section>
+<section class="b" style="padding-top:0"><div class="w"><h2>Short reels</h2><div class="films" id="films"></div><div id="reels"></div><p>Bar length shows running time. These videos are available on request.</p></div></section>
 <section class="b" style="padding-top:0"><div class="w"><h2>Design and audio</h2>
 <div class="r"><h3>RIA posters</h3><p>Three social media posters at 1080 × 1350, with captions.</p></div>
 <div class="r"><h3>Infra Icon caller tune</h3><p>A 34-second Hindi and English phone greeting with music for a construction and excavator rental business.</p></div>
@@ -145,5 +146,7 @@ ${word(250,C,P)}${tag(285,P)}
 
 intros.forEach((t,i)=>document.getElementById('st'+i).innerHTML=`<svg viewBox="0 0 640 360" role="img" aria-label="${t.n} logo intro">${t.s}</svg>`);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=document.getElementById('st'+b.dataset.i);s.classList.remove('run');void s.offsetWidth;s.classList.add('run')});
-document.getElementById('reels').innerHTML=[['Kashmir snow','Vertical video with enhanced audio',86],['Vignesh Mobiles, Yanam','Promotional reel for a mobile shop, with music',60],['Nomads Empire','Branding reel with 3D motion graphics',60],['Five Questions Before Midnight','Reel for Preethi Wellbeing',60],['Inventive cafes, episode 1','Informative video',56],['Authenticity Over Approval','Reel for Preethi Wellbeing',55]].map(([n,d,s])=>`<div class="r"><div class="t"><h3>${n}</h3><b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b></div><p>${d}</p><i style="width:${s/86*100}%"></i></div>`).join('');
+const reels=[['Kashmir snow','Vertical video with enhanced audio',86],['Vignesh Mobiles, Yanam','Promotional reel for a mobile shop, with music',60],['Nomads Empire','Branding reel with 3D motion graphics',60],['Five Questions Before Midnight','Reel for Preethi Wellbeing',60],['Inventive Cafe, episode 1','Animated explainer in Hindi, with an AI copy of my own voice',56],['Authenticity Over Approval','Reel for Preethi Wellbeing',55]];
+document.getElementById('films').innerHTML=reels.filter(r=>r[3]).map(([n,d,,v])=>`<figure><video controls playsinline preload="none" poster="videos/${v}.jpg" src="videos/${v}.mp4" aria-label="${n}"></video><h3>${n}</h3><p>${d}</p></figure>`).join('');
+document.getElementById('reels').innerHTML=reels.filter(r=>!r[3]).map(([n,d,s])=>`<div class="r"><div class="t"><h3>${n}</h3><b>${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</b></div><p>${d}</p><i style="width:${s/86*100}%"></i></div>`).join('');
 }</script></body></html>
