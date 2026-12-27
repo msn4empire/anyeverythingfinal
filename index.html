@@ -393,22 +393,22 @@
             <div class="glass-panel tilt-effect p-8 md:p-16 rounded-[40px] relative overflow-hidden">
                 <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"></div>
                 <h3 class="text-4xl md:text-5xl font-bold mb-12 tracking-tight">Initiate Project Request</h3>
-                <form id="contact-form" onsubmit="event.preventDefault(); alert('Request submitted successfully. Our executive team will contact you shortly.');" class="space-y-8 relative z-10">
+                <form id="contact-form" onsubmit="sendToWhatsApp(event)" class="space-y-8 relative z-10">
                     
                     <div class="grid md:grid-cols-2 gap-8">
                         <div>
                             <label class="block text-sm font-bold tracking-widest uppercase text-gray-500 mb-3 ml-2">Partner / Brand Name</label>
-                            <input type="text" required class="input-premium" placeholder="Enter full name">
+                            <input id="req-name" aria-label="Partner or brand name" type="text" required class="input-premium" placeholder="Enter full name">
                         </div>
                         <div>
                             <label class="block text-sm font-bold tracking-widest uppercase text-gray-500 mb-3 ml-2">Contact Email</label>
-                            <input type="email" required class="input-premium" placeholder="contact@brand.com">
+                            <input id="req-email" aria-label="Contact email" type="email" required class="input-premium" placeholder="contact@brand.com">
                         </div>
                     </div>
 
                     <div>
                         <label class="block text-sm font-bold tracking-widest uppercase text-gray-500 mb-3 ml-2">Engagement Scope</label>
-                        <select required class="input-premium appearance-none cursor-pointer">
+                        <select id="req-scope" aria-label="Engagement scope" required class="input-premium appearance-none cursor-pointer">
                             <option value="" disabled selected>Select execution level...</option>
                             <option value="tier1" class="bg-aeTitanium text-white">Enterprise Retainer</option>
                             <option value="tier2" class="bg-aeTitanium text-white">Single Project Execution</option>
@@ -417,8 +417,9 @@
                     </div>
 
                     <button type="submit" class="w-full bg-white text-black font-bold text-xl py-6 rounded-full hover:scale-[1.02] transition-all duration-500 shadow-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] mt-8">
-                        Submit to Processing
+                        Send on WhatsApp
                     </button>
+                    <p id="req-status" role="status" hidden class="text-center text-gray-300 text-lg">Press send in WhatsApp to finish. If it did not open, <a id="req-link" href="https://wa.me/918096401111" target="_blank" rel="noopener" class="text-aeAccent underline">open WhatsApp here</a>.</p>
                 </form>
             </div>
         </div>
@@ -674,6 +675,19 @@
                 }
                 window.lenis ? lenis.scrollTo(0, { immediate: true }) : window.scrollTo({ top: 0, behavior: 'smooth' });
             }, 400);
+        }
+    </script>
+<script>
+        // Contact form: opens WhatsApp with the request filled in; the visitor presses send there.
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const v = id => document.getElementById(id);
+            const scope = v("req-scope");
+            const text = "Hello Anything Everything, I have a project request.\n\nName: " + v("req-name").value.trim() + "\nEmail: " + v("req-email").value.trim() + "\nScope: " + scope.options[scope.selectedIndex].text;
+            const url = "https://wa.me/918096401111?text=" + encodeURIComponent(text);
+            v("req-link").href = url;
+            v("req-status").hidden = false;
+            window.open(url, "_blank", "noopener");
         }
     </script>
 </body>
