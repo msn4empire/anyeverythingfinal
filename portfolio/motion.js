@@ -53,7 +53,7 @@ num.style.transform='none';const n=num.getBoundingClientRect(),z=num.lastChild.l
 
 // Headings stretch from condensed to wide while fitting the line exactly
 const heads=$$('.k').map(el=>({el}));
-const fit=()=>heads.forEach(h=>{const e=h.el;e.style.fontStretch='150%';e.style.fontSize='100px';e.style.width='max-content';const w=e.offsetWidth;e.style.width='';h.low=!!e.closest('#places,#live');h.w=Math.min(e.parentElement.clientWidth-2*Math.max(16,innerWidth*.04),1320)-(h.low?80:0);e.style.fontSize=Math.min(h.w/w*98,innerHeight*.24,210)+'px'});
+const fit=()=>heads.forEach(h=>{const e=h.el;e.style.fontStretch='150%';e.style.fontSize='100px';e.style.width='max-content';e.style.maxWidth='none';const w=e.offsetWidth;e.style.width=e.style.maxWidth='';h.low=!!e.closest('#places,#live');h.w=Math.min(e.parentElement.clientWidth-2*Math.max(16,innerWidth*.04),1320)-(h.low?80:0);e.style.fontSize=Math.min(h.w/w*98,innerHeight*.24,210)+'px'});
 
 const scenes=['hero','brands','web','places','ring','live'].map(id=>({el:document.getElementById(id),p:0,id}));
 const lay=()=>{layDrum();layTri();layBrands();fit()};lay();document.fonts?.load('800 100px Anybody').then(()=>{fit();layBrands()}).catch(()=>{});
