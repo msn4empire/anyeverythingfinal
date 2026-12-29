@@ -36,8 +36,8 @@ pick.addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+
 const AC=window.AudioContext||window.webkitAudioContext;if(!AC)snd.hidden=true;
 const sound=x=>{on=x;snd.setAttribute('aria-pressed',on);snd.textContent=on?'Turn sound off':'Hear the difference';v.muted=!on;gains()};
 snd.addEventListener('click',()=>{touched=true;if(!ac){try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new AC;const m=ac.createMediaElementSource(v),sp=ac.createChannelSplitter(2);ga=ac.createGain();gb=ac.createGain();ga.gain.value=gb.gain.value=0;m.connect(sp);sp.connect(ga,0);sp.connect(gb,1);ga.connect(ac.destination);gb.connect(ac.destination)}catch(_){snd.hidden=true;return}}
-ac.resume();if(!on)document.querySelectorAll('#films video').forEach(x=>x.pause());if(!on)document.dispatchEvent(new Event('quiet'));sound(!on);play()});
-const films=document.getElementById('films');films&&films.addEventListener('play',()=>on&&sound(false),true);
+ac.resume();if(!on)document.querySelectorAll('#reel video').forEach(x=>x.pause());if(!on)document.dispatchEvent(new Event('quiet'));sound(!on);play()});
+const films=document.getElementById('reel');films&&films.addEventListener('play',()=>on&&sound(false),true);
 document.addEventListener('hush',()=>on&&sound(false));
 load(0);
 })();
