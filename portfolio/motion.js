@@ -124,7 +124,7 @@ const tick=now=>{requestAnimationFrame(tick);const H=innerHeight,dt=Math.min(60,
 for(const s of scenes){const r=s.el.getBoundingClientRect();if(r.bottom<-50||r.top>H+50){s.p=r.top>0?0:1;continue}const pin=s.el.firstElementChild.offsetHeight,t=clamp(-r.top/Math.max(1,r.height-pin));s.p=Math.abs(t-s.p)<.0004?t:lerp(s.p,t,k);draw[s.id](s.p,now)}
 for(const h of heads){const r=h.el.getBoundingClientRect();if(r.bottom<0||r.top>H)continue;const v=clamp((H-(h.low?e0(h.el):r.top))/(H*(h.low?1.1:.55))),st=Math.round(lerp(50,150,v*v*(3-2*v)));if(st!==h.st){h.st=st;h.el.style.fontStretch=st+'%'}}
 const fr=rows.getBoundingClientRect();if(fr.bottom>0&&fr.top<H){const q=(H-fr.top)/(H+fr.height);rw.forEach((r,i)=>{const w=r.scrollWidth/3,x=q*w*.95+now*.018;r.style.transform=`translateX(${i?-w+x%w:-(x%w)}px)`})}
-const f=film.getBoundingClientRect();if(f.bottom>0&&f.top<H){const q=(f.top+f.height/2-H/2)/H;const turn=innerWidth>760;[...film.children].forEach((c,i)=>c.style.transform=turn?`translateY(${clamp(q,0,1)*(60+i*90)}px) rotateY(${clamp(q*50+(i-1)*-8*Math.abs(q),-32,32)}deg) rotateX(${clamp(q*-14,-10,10)}deg)`:`rotateX(${clamp(q*-14,-10,10)}deg)`)}
+const f=film.getBoundingClientRect();if(f.bottom>0&&f.top<H){const q=(f.top+f.height/2-H/2)/H;const turn=innerWidth>760;[...film.children].forEach((c,i)=>c.style.transform=turn?`translateY(${clamp(q,0,1)*(20+i%4*36)}px) rotateY(${clamp((i%4-1.5)*-9*Math.min(1,Math.abs(q)),-16,16)}deg)`:`rotateX(${clamp(q*-14,-10,10)}deg)`)}
 for(const b of bars){const r=b.getBoundingClientRect();if(r.bottom>0&&r.top<H*1.1)b.style.transform=`scaleX(${ease(1,.62,r.top/H)})`}
 };
 requestAnimationFrame(tick);
